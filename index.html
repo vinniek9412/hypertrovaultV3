@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HypertroVault</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1 class="neon">HypertroVault</h1>
+  <p>Hypertrophy • Discipline • Consistency</p>
+</header>
+
+<!-- DASHBOARD -->
+<div class="card">
+  <h2>Today</h2>
+  <p>Calories: <strong id="calories">0</strong></p>
+  <p>Protein (g): <strong id="protein">0</strong></p>
+  <p>Weekly Hypertrophy Score: <strong id="score">0%</strong></p>
+</div>
+
+<!-- WORKOUT LOG -->
+<div class="card">
+  <h2>Log Workout</h2>
+
+  <select id="muscle">
+    <option>Arms</option>
+    <option>Back</option>
+    <option>Chest</option>
+    <option>Legs</option>
+    <option>Abs</option>
+    <option>Cardio</option>
+  </select>
+
+  <input id="sets" type="number" placeholder="Sets">
+  <input id="reps" type="number" placeholder="Reps">
+  <input id="weight" type="number" placeholder="Weight (lbs)">
+
+  <button onclick="logWorkout()">Log Workout</button>
+
+  <ul id="workoutList"></ul>
+</div>
+
+<!-- FOOD LOG -->
+<div class="card">
+  <h2>Food Log</h2>
+
+  <input id="foodCalories" type="number" placeholder="Calories">
+  <input id="foodProtein" type="number" placeholder="Protein (g)">
+
+  <button onclick="logFood()">Add Food</button>
+</div>
+
+<!-- TIPS -->
+<div class="card">
+  <h2>Hypertrophy Tips</h2>
+  <p><strong>Low Volume / High Intensity:</strong> maximizes mechanical tension.</p>
+  <p><strong>High Volume / Low Intensity:</strong> increases metabolic stress.</p>
+  <p><strong>Recovery:</strong> growth happens during rest, not lifting.</p>
+</div>
+
+<!-- COACH -->
+<div class="card">
+  <h2>Hypertrophy Coach</h2>
+
+  <input id="age" type="number" placeholder="Age">
+  <input id="bodyweight" type="number" placeholder="Bodyweight (lbs)">
+
+  <button onclick="analyze()">Analyze</button>
+
+  <p id="coachResult"></p>
+</div>
+
+<!-- DAILY QUOTE -->
+<div class="card">
+  <h2>Daily Motivation</h2>
+  <p id="dailyQuote"></p>
+  <button onclick="refreshQuote()">New Quote</button>
+</div>
+
+<!-- SPLIT VAULT -->
+<div class="card" id="split-vault">
+  <h2>Split Vault</h2>
+
+  <select id="splitSelect">
+    <option value="">Select a split</option>
+    <option value="ppl">Push / Pull / Legs</option>
+    <option value="upperLower">Upper / Lower</option>
+    <option value="fullBody">Full Body</option>
+  </select>
+
+  <div id="splitInfo" class="hidden"></div>
+</div>
+
+<!-- SCRIPTS (ALWAYS LAST) -->
+<script src="app.js"></script>
+<script type="module" src="splitVault.js"></script>
+
+</body>
+</html>
